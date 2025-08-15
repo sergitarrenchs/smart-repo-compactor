@@ -1,0 +1,6 @@
+# Smart Repo Compactor - No external dependencies required!
+# This tool uses only Python standard library modules:
+# - os, sys, json, argparse, fnmatch, re
+# - datetime, pathlib, mimetypes, hashlib
+#
+# Minimum Python version: 3.7+

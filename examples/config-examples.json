@@ -1,0 +1,73 @@
+{
+  "web_development": {
+    "description": "Configuration optimized for web development projects",
+    "default_excludes": [
+      "node_modules", ".git", "dist", "build", ".next", ".nuxt",
+      "*.log", "*.sqlite", "*.jpg", "*.png", "*.gif", "*.ico",
+      ".DS_Store", ".idea", ".vscode", "coverage", ".nyc_output"
+    ],
+    "max_file_size_mb": 0.5,
+    "include_hidden_files": false,
+    "focus_extensions": ["js", "jsx", "ts", "tsx", "vue", "svelte", "css", "scss", "json", "md"]
+  },
+
+  "python_data_science": {
+    "description": "Configuration for Python data science projects", 
+    "default_excludes": [
+      "__pycache__", ".git", "venv", "env", ".ipynb_checkpoints",
+      "*.pyc", "*.pyo", "*.egg-info", ".pytest_cache", ".mypy_cache",
+      "*.jpg", "*.png", "*.pdf", "*.csv", "*.parquet", "*.h5",
+      "models/", "data/raw/", "data/processed/"
+    ],
+    "max_file_size_mb": 2,
+    "include_hidden_files": false,
+    "focus_extensions": ["py", "ipynb", "yml", "yaml", "txt", "md", "requirements"]
+  },
+
+  "rust_project": {
+    "description": "Configuration for Rust projects",
+    "default_excludes": [
+      "target", ".git", "Cargo.lock", "*.exe", "*.dll", "*.so",
+      "*.rlib", ".DS_Store", ".idea", ".vscode"
+    ],
+    "max_file_size_mb": 1,
+    "include_hidden_files": false,
+    "focus_extensions": ["rs", "toml", "md", "yml", "yaml"]
+  },
+
+  "go_project": {
+    "description": "Configuration for Go projects",
+    "default_excludes": [
+      ".git", "vendor", "bin", "*.exe", "*.so", "*.dylib",
+      ".DS_Store", ".idea", ".vscode", "go.sum"
+    ],
+    "max_file_size_mb": 1,
+    "include_hidden_files": false,
+    "focus_extensions": ["go", "mod", "sum", "md", "yml", "yaml", "json"]
+  },
+
+  "minimal_analysis": {
+    "description": "Minimal configuration for very large projects",
+    "default_excludes": [
+      "node_modules", ".git", "__pycache__", "dist", "build", "target",
+      "venv", "env", "*.log", "*.sqlite", "*.jpg", "*.png", "*.pdf",
+      "*.zip", "*.tar", "*.gz", ".DS_Store", ".idea", ".vscode",
+      "coverage", "htmlcov", ".pytest_cache", ".mypy_cache", ".ruff_cache"
+    ],
+    "max_file_size_mb": 0.1,
+    "include_hidden_files": false,
+    "focus_extensions": ["py", "js", "ts", "go", "rs", "java", "cpp", "c", "h"]
+  },
+
+  "documentation_focus": {
+    "description": "Focus on documentation and configuration files",
+    "default_excludes": [
+      "node_modules", ".git", "__pycache__", "dist", "build",
+      "*.jpg", "*.png", "*.gif", "*.ico", "*.pdf",
+      ".DS_Store", ".idea", ".vscode"
+    ],
+    "max_file_size_mb": 2,
+    "include_hidden_files": true,
+    "focus_extensions": ["md", "rst", "txt", "json", "yml", "yaml", "toml", "ini", "conf"]
+  }
+}

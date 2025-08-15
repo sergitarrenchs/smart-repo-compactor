@@ -1,0 +1,111 @@
+name: Test Smart Repo Compactor
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.7', '3.8', '3.9', '3.10', '3.11', '3.12']
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Test basic functionality
+      run: |
+        # Test help command
+        python3 compact_repo.py --help
+        
+        # Create test files
+        mkdir test-project
+        cd test-project
+        echo "console.log('Hello');" > app.js
+        echo "# Test" > README.md
+        echo "def hello(): pass" > main.py
+        
+        # Test compaction
+        python3 ../compact_repo.py
+        
+        # Verify output exists
+        ls -la *_compact.txt
+        
+        # Test with options
+        python3 ../compact_repo.py -e py,js
+        python3 ../compact_repo.py --timestamp
+        python3 ../compact_repo.py -x "*.js"
+    
+    - name: Test configuration
+      run: |
+        cd test-project
+        
+        # Test with custom config
+        echo '{"max_file_size_mb": 0.1}' > test-config.json
+        python3 ../compact_repo.py -c test-config.json
+    
+    - name: Validate output format
+      run: |
+        cd test-project
+        
+        # Check output contains expected sections
+        if ! grep -q "DIRECTORY STRUCTURE" *_compact.txt; then
+          echo "Missing directory structure section"
+          exit 1
+        fi
+        
+        if ! grep -q "PURPOSE:" *_compact.txt; then
+          echo "Missing file analysis"
+          exit 1
+        fi
+        
+        if ! grep -q "SUMMARY:" *_compact.txt; then
+          echo "Missing summary section"
+          exit 1
+        fi
+        
+        echo "✅ All tests passed!"
+
+  integration-test:
+    runs-on: ubuntu-latest
+    needs: test
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Test on real projects
+      run: |
+        # Test on this repository itself
+        python3 compact_repo.py -o self-analysis.txt
+        
+        # Verify reasonable output size (should be much smaller than raw)
+        SIZE=$(stat -f%z self-analysis.txt 2>/dev/null || stat -c%s self-analysis.txt)
+        if [ $SIZE -gt 100000 ]; then
+          echo "Output too large: ${SIZE} bytes"
+          exit 1
+        fi
+        
+        echo "✅ Self-analysis completed: ${SIZE} bytes"
+    
+    - name: Upload test artifacts
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-outputs
+        path: |
+          test-project/*_compact.txt
+          self-analysis.txt

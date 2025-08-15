@@ -1,0 +1,75 @@
+============================================================
+REPOSITORY COMPACT: smart-repo-compactor
+Generated: 2025-08-15 18:12:07
+Source Path: /Users/sergi/Projects/smart-repo-compactor
+Total Files: 5
+============================================================
+
+📁 DIRECTORY STRUCTURE:
+----------------------------------------
+smart-repo-compactor/
+├── config/
+│   └── default-config.json
+├── docs/
+├── examples/
+│   └── config-examples.json
+├── LICENSE
+├── README.md
+├── compact_repo.py
+├── requirements.txt
+└── setup.py
+
+============================================================
+FILE: LICENSE (1.0KB)
+============================================================
+PURPOSE: Source file
+
+============================================================
+FILE: requirements.txt (230.0B)
+============================================================
+PURPOSE: Source file
+
+============================================================
+FILE: README.md (7.8KB)
+============================================================
+PURPOSE: Documentation file
+
+============================================================
+FILE: setup.py (1.9KB)
+============================================================
+PURPOSE: Source file
+DEPENDENCIES:
+  - setuptools
+  - pathlib
+  - setup
+  - Path
+
+============================================================
+FILE: compact_repo.py (22.2KB)
+============================================================
+PURPOSE: Source file
+DEPENDENCIES:
+  - argparse
+  - mimetypes
+  - datetime
+  - pathlib
+  - os
+  - re
+  - Path
+  - hashlib
+  ... and 3 more
+EXPORTS:
+  - load_config
+  - __init__
+  - RepoCompactor
+
+============================================================
+SUMMARY:
+  Total files processed: 5
+  Total size: 33.2KB
+  Files skipped: 0
+  Binary files skipped: 2
+  Files truncated: 0
+  Output file: /Users/sergi/Projects/smart-repo-compactor/examples/sample-output.txt
+  Output size: 0.0B
+============================================================
